@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>CSV Lens | Data quality</title><style>
+body{background:#eef4f5;color:#142f40;font:16px/1.5 system-ui;margin:7vh auto;padding:0 5%;max-width:990px}
+header{color:#086b63;font-weight:700;letter-spacing:.14em}h1{font-size:clamp(30px,5vw,50px);margin:.4em 0}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+div,article{background:white;border-radius:13px;padding:20px}b{display:block;font-size:32px}
+article{margin-top:20px;overflow:auto}table{width:100%;text-align:left;border-collapse:collapse}
+td,th{border-bottom:1px solid #dee8eb;padding:14px 10px;overflow-wrap:anywhere}
+progress{accent-color:#078376;width:85px}p{color:#476274}
+</style><header>CSV LENS / LOCAL REPORT</header>
+<h1>Review needed</h1>
+<section><div>Rows<b>6</b></div><div>Repeats<b>1</b></div><div>Missing cells<b>2</b></div><div>Invalid numbers<b>1</b></div></section><article><table><thead><tr><th>Column</th><th>Type</th>
+<th>Filled</th><th>Missing</th><th>Invalid</th></tr></thead><tbody><tr><th>order_id</th><td>numeric</td><td><progress max="100" value="100.0"></progress> 100.0%</td><td>0</td><td>0</td></tr><tr><th>city</th><td>text</td><td><progress max="100" value="83.33333333333333"></progress> 83.3%</td><td>1</td><td>0</td></tr><tr><th>amount</th><td>mixed</td><td><progress max="100" value="83.33333333333333"></progress> 83.3%</td><td>1</td><td>1</td></tr></tbody></table>
+<p>Numeric checks cover amount. Repeats exclude the first occurrence.</p></article></html>

@@ -1,0 +1,26 @@
+name: CSV Lens tests
+on:
+  push:
+    paths:
+      - '2026-12-20-csv-lens/**'
+      - '.github/workflows/csv-lens.yml'
+  pull_request:
+    paths:
+      - '2026-12-20-csv-lens/**'
+      - '.github/workflows/csv-lens.yml'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test CLI and compare sample output
+        working-directory: 2026-12-20-csv-lens
+        run: |
+          python3 -m unittest -v
+          python3 csv_lens.py sample.csv --numeric amount --html report.html
+          cmp sample.html report.html

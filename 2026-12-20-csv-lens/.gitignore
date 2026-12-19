@@ -1,0 +1,13 @@
+.env*
+*.key
+*.pem
+*.log
+.venv/
+__pycache__/
+*.py[cod]
+*.csv
+!sample.csv
+*.html
+!sample.html
+*.json
+.coverage

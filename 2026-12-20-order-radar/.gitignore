@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.env*
+*.key
+*.pem
+*.log
+*.csv
+*.parquet
+metrics.json
+OrderRadar.html

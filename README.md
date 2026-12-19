@@ -3,3 +3,4 @@
 A collection of small, tested software projects. Each folder includes setup instructions and a sample workflow.
 
 - [CSV Lens](2026-12-20-csv-lens/) — Check CSV quality locally and generate a private, offline HTML report.
+- [Order Radar](2026-12-20-order-radar/) — Simulate order review capacity with calibrated ensembles and anomaly detection.

@@ -1,5 +1,7 @@
 # GridCast
 
+**[Open the live demo](https://gridcast.adil-ali-1037.chatgpt.site)** to explore a 24-hour forecast, compare 28 days of simulated load with predictions, and export hourly data as CSV. No login required.
+
 Forecast the next 24 hourly electricity loads in MW with a median and a calibrated uncertainty interval. Compare against daily and weekly seasonal baselines on held-out data before generating a forecast. Runs locally on a CPU.
 
 ## Quick start

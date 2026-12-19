@@ -8,6 +8,6 @@ A collection of small, tested software projects. Each folder includes setup inst
 - [Order Radar](2026-12-20-order-radar/) — Simulate order review capacity with calibrated ensembles and anomaly detection.
 
   `machine-learning` · `scikit-learn` · `anomaly-detection` · `ensemble-learning` · `model-calibration`
-- [GridCast](2026-12-20-gridcast/) — Forecast hourly electricity demand with gradient boosting and calibrated prediction intervals.
+- [GridCast](2026-12-20-gridcast/) — Forecast hourly electricity demand with gradient boosting and calibrated prediction intervals. [Live demo](https://gridcast.adil-ali-1037.chatgpt.site)
 
   `time-series` · `quantile-regression` · `conformal-prediction`

@@ -1,0 +1,6 @@
+pytest==9.2.0
+coverage==7.18.0
+mypy==2.5.0
+ruff==0.17.8
+pip-audit==2.10.1
+semgrep==1.190.0

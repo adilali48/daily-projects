@@ -15,3 +15,7 @@ A collection of small, tested software projects. Each folder includes setup inst
 - [InkCheck](2026-12-20-inkcheck/) — Draw a digit offline and explore when a neural network should defer to a human reviewer.
 
   `computer-vision` · `neural-networks` · `conformal-prediction`
+
+- [AI Interview Coach](2026-12-20-ai-interview-coach/) · [Live demo](https://interview-coach.adil-ali-1037.chatgpt.site) — Practice five questions for four technical roles with résumé matching, optional dictation and local answer feedback.
+
+  `nlp` · `interview-practice` · `scikit-learn`

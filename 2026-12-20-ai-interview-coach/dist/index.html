@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI Interview Coach • Practice studio</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header><nav><div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5641df"/><path d="M8 16v4m5-9v14m5-18v22m5-17v12m5-9v6" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg>AI Interview Coach</div>
+<a href="https://github.com/adilali48/daily-projects/tree/main/2026-12-20-ai-interview-coach">GitHub ↗</a></nav></header>
+<main><div class="heading"><div><h1>Practice studio</h1><p>Rehearse in English and get feedback after each answer.</p></div><button id="restart">↻ &nbsp; Start over</button></div>
+<div class="layout"><aside><article>
+<label for="role">Target role</label><select id="role"></select>
+<button id="resume">＋ &nbsp; Add résumé</button>
+<p id="hint">Personalize questions with your skills.</p>
+<hr><div class="row"><b>Session</b><small id="progress">0 / 5</small></div>
+<div id="steps"></div></article>
+<p class="privacy">Typed answers and résumé text stay in this tab. Refresh to clear them.</p></aside>
+<div id="practice">
+<section class="question"><div class="row"><strong id="topic"></strong><button id="speak" aria-label="Read question aloud">▷ &nbsp; Listen</button></div>
+<h2 id="prompt"></h2><svg id="wave" viewBox="0 0 660 80" preserveAspectRatio="none" aria-hidden="true"></svg></section>
+<article class="editor"><div class="row"><label for="answer">Your answer</label><small id="counter">0 words</small></div>
+<textarea id="answer" maxlength="4000" placeholder="Start with a specific example…"></textarea>
+<div class="row"><button id="dictate">◉ &nbsp; Dictate</button><button class="primary" id="check">Get feedback &nbsp; →</button></div>
+<p id="notice" role="status"></p></article>
+<article id="feedback" hidden aria-live="polite"><div class="row"><h3>Coaching notes</h3><b id="score"></b></div><div id="signals"></div><p id="tip"></p><button id="next" class="primary">Next question →</button></article></div>
+<article hidden id="summary"><h2>Session recap</h2><p id="overall"></p><div id="recap"></div><button class="primary" id="again">Practice again</button></article></div>
+<footer>Practice only. A small English classifier and keyword checks suggest points to cover. They can miss context and do not verify correctness or predict hiring outcomes.</footer></main>
+<dialog id="cv"><h2>Personalize practice</h2><p>Paste English résumé text or load a UTF-8 .txt file up to 50 KB. Leave out contact details and sensitive data.</p><input id="file" type="file" accept=".txt,text/plain" aria-label="Select résumé text file">
+<textarea id="text" maxlength="12000" aria-label="Résumé text" placeholder="Skills, recent projects and experience…"></textarea>
+<p id="analysis" role="status"></p><p>Applying changes restarts the session. Clear the text to remove your résumé.</p><div class="row"><button id="cancel">Cancel</button><button class="primary" id="apply">Apply & restart</button></div></dialog>
+<dialog id="permission"><h2>Use dictation?</h2><p>Your browser may send speech to its recognition service. Avoid personal or confidential details. You can type instead.</p><div class="row"><button id="no">Keep typing</button><button class="primary" id="yes">Start microphone</button></div></dialog>
+<script src="model.js"></script><script src="coach.js"></script><script src="app.js"></script></body></html>

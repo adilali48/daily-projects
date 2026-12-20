@@ -1,0 +1,21 @@
+rules:
+  - id: no-unsafe-deserialization
+    languages: [python]
+    severity: ERROR
+    message: Do not execute user input or load untrusted serialized models.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: pickle.load(...)
+      - pattern: joblib.load(...)
+      - pattern: subprocess.$CALL(..., shell=True, ...)
+  - id: no-html-or-data-export
+    languages: [javascript]
+    severity: ERROR
+    message: Keep user text local and use plain text rendering.
+    pattern-either:
+      - pattern: $NODE.innerHTML = $VALUE
+      - pattern: fetch(...)
+      - pattern: navigator.sendBeacon(...)
+      - pattern: eval(...)
+      - pattern: localStorage.setItem(...)

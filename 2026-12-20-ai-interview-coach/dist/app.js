@@ -29,6 +29,8 @@ function steps(){
  })
 }
 function openStep(i){
+ $("includeAnswers").checked=false;
+ $("downloadStatus").textContent="";
  stop();current=i;$("summary").hidden=true;$("practice").hidden=false;
  $("topic").textContent="Question "+(i+1)+" / 5 · "+prompts[i][0];
  $("prompt").textContent=prompts[i][1];$("answer").value=answers[i]||"";
@@ -92,7 +94,8 @@ $("next").onclick=()=>{
  stop();$("practice").hidden=true;$("summary").hidden=false;$("recap").replaceChildren();
  $("overall").textContent=reports.reduce((sum,r)=>sum+r.hits,0)+" of 20 practice cues detected. Revisit any question to refine your answer.";
  reports.forEach((r,i)=>{const p=document.createElement("p");p.textContent=prompts[i][0]+" ("+r.hits+"/4) — "+r.tip;$("recap").append(p)});
- $("summary").scrollIntoView({block:"nearest"})
+ $("target").textContent=sessionReport(role,prompts,reports).target;
+ $("summary").scrollIntoView({block:"start"})
 };
 $("speak").onclick=()=>{
  stop();
@@ -120,6 +123,26 @@ $("yes").onclick=()=>{
   s.onend=()=>{if(s===speech){speech=null;$("dictate").textContent="◉  Dictate"}};
   s.start();$("dictate").textContent="Stop recording"
  }catch{speech=null;$("notice").textContent="Dictation unavailable. Type your answer instead."}
+};
+$("download").onclick=()=>{
+ if($("summary").hidden || !reports.every(Boolean))return;
+ const include=$("includeAnswers").checked;
+ const file=sessionReport(role,prompts,reports,include?answers:null);
+ const link=document.createElement("a");
+ try{
+  const url=URL.createObjectURL(new Blob([file.text],{type:"text/plain;charset=utf-8"}));
+  link.href=url;
+  link.download="interview-coach-"+role.toLowerCase().replaceAll(" ","-")+".txt";
+  document.body.append(link);
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  link.click();
+  $("downloadStatus").textContent=include?"Download requested with answers. Keep the file private.":"Download requested without answers.";
+ }catch{
+  $("downloadStatus").textContent="Download unavailable. You can copy the recap above.";
+ }finally{
+  link.remove();
+  $("includeAnswers").checked=false;
+ }
 };
 window.addEventListener("pagehide",stop);
 fresh();

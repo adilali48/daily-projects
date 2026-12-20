@@ -91,4 +91,34 @@ function review(net,role,index,answer){
   }
   return {words,checks,hits:checks.filter(c=>c[1]).length,tip:checks.find(c=>!c[1])?.[2]||"Try a shorter version that keeps the strongest example. Check technical claims yourself."};
 }
-if(typeof module!=="undefined")module.exports={classify,review,roles,questions,skills};
+
+function sessionReport(role, prompts, reports, answers = null) {
+  if (!Object.hasOwn(roles, role) || prompts.length !== 5 || reports.length !== 5 ||
+      reports.includes(null) || reports.includes(undefined)) {
+    throw new Error("Finish all five questions first.");
+  }
+  const total = reports.reduce((sum, r) => sum + r.hits, 0);
+  const focus = reports.reduce((best, r, i) => r.hits < reports[best].hits ? i : best, 0);
+  const target = total === 20
+    ? "Try a new role or repeat the session with different examples."
+    : prompts[focus][0] + " — " + reports[focus].tip;
+  const lines = [
+    "AI Interview Coach", role, total + " of 20 practice cues detected",
+    "Practice feedback only. Technical correctness is not assessed.",
+    "", "Next practice", target
+  ];
+  reports.forEach((r, i) => {
+    const [topic, question] = prompts[i];
+    lines.push("", (i + 1) + ". " + topic + " (" + r.hits + "/4)", question);
+    if (answers !== null) {
+      const quoted = answers[i].trim().split(/\r\n?|\n/).map(s => "  > " + s);
+      lines.push("Your answer", ...quoted);
+    }
+    for (const [name, found] of r.checks) {
+      lines.push((found ? "[x] " : "[ ] ") + name);
+    }
+    lines.push(r.tip);
+  });
+  return {target, text: lines.join("\n") + "\n"};
+}
+if(typeof module!=="undefined")module.exports={classify,review,roles,questions,skills,sessionReport};

@@ -10,6 +10,8 @@ Pick ML Engineer, Python Developer, Data Analyst or Frontend Developer. Each Eng
 2. Compare the matched keywords with the role list. A skill missing from the text is not evidence that you lack it.
 3. Try an experience answer such as “Our team needed faster insights. I built a Python service. We saved 20 hours every week.” Then replace it with your own example. Use only honest measurements.
 4. Choose Get feedback, revise your answer, or continue to the next question. The recap lists suggestions across all five answers.
+5. In **Session recap**, check **Next practice** for the lowest-scoring topic. Ties go to the earliest question. If all cues are present, try a different role.
+6. Select **Download report** to save a UTF-8 text file with the five prompts, coaching tips and a cue checklist. The download excludes answers unless you explicitly include them for that file. The report never includes the full résumé as a separate field. Personalized questions may mention matched skills.
 
 ## Run locally
 

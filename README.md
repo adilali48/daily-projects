@@ -11,3 +11,7 @@ A collection of small, tested software projects. Each folder includes setup inst
 - [GridCast](2026-12-20-gridcast/) — Forecast hourly electricity demand with gradient boosting and calibrated prediction intervals. [Live demo](https://gridcast.adil-ali-1037.chatgpt.site)
 
   `time-series` · `quantile-regression` · `conformal-prediction`
+
+- [InkCheck](2026-12-20-inkcheck/) — Draw a digit offline and explore when a neural network should defer to a human reviewer.
+
+  `computer-vision` · `neural-networks` · `conformal-prediction`

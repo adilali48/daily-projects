@@ -1,0 +1,15 @@
+.env*
+*.key
+*.pem
+*.log
+.venv/
+__pycache__/
+.coverage*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+results*/
+*.json
+InkCheck.html
+*.pkl
+*.joblib

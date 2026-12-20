@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>InkCheck | Digit reader</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#142d2b;font:16px/1.5 system-ui}main{margin:6vh auto;max-width:880px;width:92%}
+header{font-weight:800;font-size:24px;letter-spacing:-1px}small{font:600 13px system-ui;color:#476960;letter-spacing:1px}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-2px;margin:28px 0 4px}p{margin:0 0 18px;color:#48605b}
+section{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+article{padding:24px;background:white;border:1px solid #d9dfd7;border-radius:18px}
+canvas{display:block;width:100%;aspect-ratio:1;touch-action:none;background:#102d2a;border-radius:12px;cursor:crosshair}
+button{font:600 15px system-ui;padding:12px 15px;border:1px solid #bfcfc5;border-radius:10px;background:white;color:inherit;cursor:pointer}
+button:last-child{background:#115948;color:white;border-color:#115948}
+nav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}output{display:block;font-weight:730;font-size:30px;margin:6px 0 16px}
+label{display:grid;grid-template-columns:20px 1fr 66px;align-items:center;gap:10px;font-variant-numeric:tabular-nums;margin:7px 0;text-align:right}
+progress{width:100%;accent-color:#08725a}footer{font-size:14px;color:#476960;margin:20px 0}
+@media(max-width:650px){section{grid-template-columns:1fr}main{margin:20px auto}article{padding:16px}canvas{max-width:350px;margin:auto}}
+</style>
+<main><header>InkCheck <small> / OFFLINE DEMO</small></header>
+<h1>Draw a single digit</h1><p>Use your mouse or finger. Try 0–9, then check how the model ranks each guess.</p>
+<section><article><canvas id="pad" width="320" height="320" aria-label="Digit drawing area"></canvas>
+<nav><button id="clear">Clear</button><button id="example">Try a 7</button><button id="read">Read digit</button></nav></article>
+<article><small>MODEL DECISION</small><output id="result">Waiting for ink</output><div id="scores"></div></article></section>
+<footer>Drawings stay in this tab. Review means the model could not narrow the answer to a single candidate. Scores can be overconfident on unfamiliar handwriting.</footer></main>
+<script>
+const net=/*NETWORK*/;
+/*CODE*/
+const el=id=>document.getElementById(id), pad=el("pad"), ctx=pad.getContext("2d",{willReadFrequently:true});
+ctx.strokeStyle="#baffdd";ctx.lineWidth=42;ctx.lineCap="round";ctx.lineJoin="round";
+function display(title,values=Array(10).fill(0)){
+  el("result").textContent=title;
+  const bars=el("scores");bars.replaceChildren();
+  values.forEach((v,i)=>{
+    const row=document.createElement("label"),bar=document.createElement("progress");
+    bar.max=1;bar.value=v;row.append(String(i),bar,(100*v).toFixed(1)+"%");bars.append(row);
+  });
+}
+function reset(){ctx.clearRect(0,0,320,320);display("Waiting for ink")}
+function read(){
+  const rgba=ctx.getImageData(0,0,320,320).data;
+  let left=320,top=320,right=0,bottom=0;
+  for(let i=0;i<320*320;i++)if(rgba[4*i+3]>32){
+    const x=i%320,y=Math.floor(i/320);
+    left=Math.min(x,left);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+  }
+  const w=right-left+1,h=bottom-top+1;
+  if(Math.max(w,h)<40){display("Draw a larger digit");return}
+  const tile=document.createElement("canvas");tile.width=tile.height=160;
+  const g=tile.getContext("2d"),scale=Math.min(128/w,160/h);
+  g.drawImage(pad,left,top,w,h,(160-w*scale)/2,(160-h*scale)/2,w*scale,h*scale);
+  const alpha=g.getImageData(0,0,160,160).data, pixels=Array(64).fill(0);
+  for(let i=0;i<160*160;i++)pixels[Math.floor(i/3200)*8+Math.floor(i%160/20)]+=alpha[4*i+3]/102000;
+  const r=predict(net,pixels.map(x=>Math.min(1,1.25*x)));
+  display(r.digit===null?"Review":"Digit "+r.digit,r.scores);
+}
+function point(e){const r=pad.getBoundingClientRect();return [(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*320/r.height]}
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...point(e));display("Drawing…")};
+pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId)){ctx.lineTo(...point(e));ctx.stroke()}};
+pad.onpointerup=e=>{pad.releasePointerCapture(e.pointerId);read()};
+el("clear").onclick=reset;el("read").onclick=read;
+el("example").onclick=()=>{reset();ctx.beginPath();ctx.moveTo(72,40);ctx.lineTo(242,40);ctx.lineTo(115,280);ctx.moveTo(85,164);ctx.lineTo(225,164);ctx.stroke();read()};
+reset();
+</script></html>

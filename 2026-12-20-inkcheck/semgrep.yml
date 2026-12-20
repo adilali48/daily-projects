@@ -1,0 +1,22 @@
+rules:
+  - id: inkcheck-unsafe-model-loading
+    languages: [python]
+    severity: ERROR
+    message: Avoid arbitrary code execution and unsafe deserialization.
+    pattern-either:
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)
+      - pattern: joblib.load(...)
+      - pattern: numpy.load(..., allow_pickle=True, ...)
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: subprocess.$CALL(..., shell=True, ...)
+  - id: inkcheck-network-or-html-injection
+    languages: [javascript]
+    severity: ERROR
+    message: Keep handwriting local and render with textContent.
+    pattern-either:
+      - pattern: fetch(...)
+      - pattern: navigator.sendBeacon(...)
+      - pattern: $NODE.innerHTML = $VAL
+      - pattern: eval(...)

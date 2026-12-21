@@ -1,0 +1,7 @@
+# Security and privacy
+
+Run this demonstration on a trusted workstation. The program reads a bounded message through stdin, does not log or print raw ticket text, writes no files, does not require credentials and trains on fictional fixtures in memory. It has no HTTP interface, database, accounts or deployment. Keep private exports outside the repo; redacted synthetic input is recommended. Any captured JSON, terminal output or real input should be protected by the operator. The model can misroute messages and does not make access, billing or other account changes.
+
+Report security problems privately to the repository owner with a synthetic reproduction and affected version. Do not publish actual support tickets, personal information or secrets.
+
+The two local Semgrep rules detect selected network clients, executable data formats and dynamic code calls. They do not establish complete safety. Dependency scanning covers the pinned runtime and direct quality packages, excluding transitive quality dependencies. Do not upload customer data, serialized models or credentials. No image, infrastructure or HTTP endpoints exist, so Trivy image/IaC and OWASP ZAP checks are not applicable. Burp, WebVigil, Nikto and Nuclei are optional/deferred for a future authorized web review only. Snyk, taintwise and external security reviewers were not integrated because no authorized integration was verified.

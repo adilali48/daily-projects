@@ -1,0 +1,21 @@
+rules:
+  - id: offline-only
+    message: Keep network clients out of reconciliation and its tests.
+    languages: [python]
+    severity: ERROR
+    pattern-either:
+      - pattern: requests.$METHOD(...)
+      - pattern: httpx.$METHOD(...)
+      - pattern: urllib.request.urlopen(...)
+      - pattern: socket.socket(...)
+  - id: no-code-or-model-loading
+    message: Train locally and avoid executable data formats.
+    languages: [python]
+    severity: ERROR
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)
+      - pattern: joblib.load(...)
+      - pattern: os.system(...)

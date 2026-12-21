@@ -19,3 +19,7 @@ A collection of small, tested software projects. Each folder includes setup inst
 - [AI Interview Coach](2026-12-20-ai-interview-coach/) · [Live demo](https://interview-coach.adil-ali-1037.chatgpt.site) — Practice five questions for four technical roles with résumé matching, optional dictation and local answer feedback.
 
   `nlp` · `interview-practice` · `scikit-learn`
+
+- [IssuePilot](2026-12-21-issuepilot/) — Route support tickets with word and character TF-IDF, logistic regression and validation-tuned abstention. F1 reached 0.921 on 48 fictional held-out tickets.
+
+  `nlp` · `scikit-learn` · `selective-classification`

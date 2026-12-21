@@ -119,3 +119,21 @@ def test_cli_bad_input(monkeypatch, capsys):
 def test_cli_benchmark(capsys):
     assert ip.main([]) == 0
     assert json.loads(capsys.readouterr().out)["test_tickets"] == 48
+
+
+@pytest.mark.parametrize("ending", ["", "\n", "\r\n"])
+def test_full_length_ticket(monkeypatch, capsys, ending):
+    text = "invoice " * 187 + "bill"
+    assert len(text) == ip.MAX_LENGTH
+    monkeypatch.setattr(ip.sys, "stdin", io.StringIO(text + ending))
+    assert ip.main(["--ticket"]) == 0
+    assert json.loads(capsys.readouterr().out)["queue"] == "billing"
+
+
+@pytest.mark.parametrize("tail", ["x\n", "x\r\n", "\n\n", "\r\nmore", "\nmore"])
+def test_ticket_overflow(monkeypatch, capsys, tail):
+    stream = io.StringIO("a" * ip.MAX_LENGTH + tail)
+    monkeypatch.setattr(ip.sys, "stdin", stream)
+    assert ip.main(["--ticket"]) == 2
+    assert stream.tell() <= ip.MAX_LENGTH + 3
+    assert not capsys.readouterr().out

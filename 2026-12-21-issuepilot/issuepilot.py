@@ -234,7 +234,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.ticket:
-            message = normalize(sys.stdin.read(MAX_LENGTH + 1))
+            # Allow a two-character terminator and read one extra character
+            # so a longer stream cannot masquerade as a complete ticket.
+            raw = sys.stdin.read(MAX_LENGTH + 3)
+            ending = "\r\n" if raw.endswith("\r\n") else "\n"
+            message = normalize(raw.removesuffix(ending))
             model, policy = fit_policy()
             candidate = model.candidates([message])[0]
             result = {

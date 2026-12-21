@@ -22,7 +22,7 @@ For real practice use a private local input file outside this checkout, and reda
 python issuepilot.py --ticket < /path/to/local-ticket.txt
 ```
 
-The CLI accepts one nonempty text message of up to 1,500 characters. It rejects control characters other than ordinary whitespace, invalid or oversized messages and empty normalized text. It re-fits on fictional fixtures at startup. Reports never echo the message.
+The CLI accepts one nonempty text message of up to 1,500 characters. One optional final LF or CRLF is excluded from this limit. Internal line breaks count toward it. It rejects control characters other than ordinary whitespace, invalid or oversized messages and empty normalized text. It re-fits on fictional fixtures at startup. Reports never echo the message.
 
 ## Model design
 
@@ -55,4 +55,4 @@ gitleaks git --staged --redact --no-banner .
 
 The workflow at [issuepilot.yml](../.github/workflows/issuepilot.yml) runs on project changes, with read-only permissions, pinned actions and a digest-pinned Gitleaks container with networking disabled. It runs the same quality script. The dependency audit uses public vulnerability metadata and generates a local CycloneDX inventory of pinned runtime dependencies (`sbom.json`). See SECURITY.md for scope and limitations.
 
-Local checks (Python 3.12.16) passed: 17 pytest cases, 99% statement coverage across implementation and fixtures, Ruff lint/format and mypy (with untyped bodies checked and missing dependency stubs ignored). Tests cover malformed input, output privacy, fit/policy isolation from test data, disjoint splits, reproducibility, and baseline gains. The two local Semgrep rules scanned all three Python files with zero findings. pip-audit reported no known vulnerabilities in the five pinned runtime packages and six direct quality packages; SBOM generation completed.
+Local checks (Python 3.12.16) passed: 25 pytest cases, 99% statement coverage across implementation and fixtures, Ruff lint/format and mypy (with untyped bodies checked and missing dependency stubs ignored). Tests cover malformed input, output privacy, fit/policy isolation from test data, disjoint splits, reproducibility, and baseline gains. The two local Semgrep rules scanned all three Python files with zero findings. pip-audit reported no known vulnerabilities in the five pinned runtime packages and six direct quality packages; SBOM generation completed.
